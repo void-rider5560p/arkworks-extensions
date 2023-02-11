@@ -193,7 +193,7 @@ impl<H: HostFunctions> SWCurveConfig for Config<H> {
         let result = H::bls12_381_msm_g2(bases, scalars);
 
         let cursor = Cursor::new(&result[..]);
-        let result = Self::deserialize_with_mode(cursor, Compress::Yes, Validate::No).unwrap();
+        let result = Self::deserialize_with_mode(cursor, Compress::No, Validate::No).unwrap();
         Ok(result.into())
     }
 
